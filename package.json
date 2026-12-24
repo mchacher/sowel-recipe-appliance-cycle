@@ -1,6 +1,6 @@
 {
   "name": "sowel-recipe-appliance-cycle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Sowel recipe: an appliance's cycle read on its power, published as its run state, with an end-of-cycle alarm",
   "type": "module",
   "main": "dist/index.js",

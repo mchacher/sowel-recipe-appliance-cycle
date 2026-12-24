@@ -2,7 +2,7 @@
   "id": "appliance-cycle",
   "type": "recipe",
   "name": "Appliance cycle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads an appliance's cycle on its measured power, publishes its run state on the equipment and raises an alarm when a cycle ends",
   "icon": "WashingMachine",
   "repo": "mchacher/sowel-recipe-appliance-cycle",

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 (2026-12-24)
 
 - The machine can be of type `washing_machine` (core spec 246), or `appliance` as before.
 
