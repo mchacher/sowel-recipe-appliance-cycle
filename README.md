@@ -17,12 +17,12 @@ The recipe keeps `alarm` true while the cycle is finished. Bind a notification t
 
 ## Settings
 
-| Setting            | Default | Meaning                                               |
-| ------------------ | ------- | ----------------------------------------------------- |
-| Zone, Machine      |         | The appliance, with its power measured in watts       |
-| Running above (W)  | 15      | The machine is running above this power               |
-| Finished below (W) | 10      | The cycle is over once the power stays below this…    |
-| End delay          | 5m      | …for this long; longer than the pauses inside a cycle |
+| Setting            | Default | Meaning                                                            |
+| ------------------ | ------- | ------------------------------------------------------------------ |
+| Zone, Machine      |         | The washing machine or appliance, with its power measured in watts |
+| Running above (W)  | 15      | The machine is running above this power                            |
+| Finished below (W) | 10      | The cycle is over once the power stays below this…                 |
+| End delay          | 5m      | …for this long; longer than the pauses inside a cycle              |
 
 The defaults come from five recorded washing-machine cycles: an idle display draws at most 6.4 W, and the longest stretch below 10 W inside a cycle lasted 100 s.
 

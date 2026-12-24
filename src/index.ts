@@ -27,6 +27,9 @@ import type {
 
 export const RECIPE_ID = "appliance-cycle";
 
+/** The machines this recipe reads. `washing_machine` exists since core spec 246. */
+const MACHINE_TYPES = ["washing_machine", "appliance"];
+
 const SLOTS: RecipeSlotDef[] = [
   {
     id: "zone",
@@ -41,7 +44,7 @@ const SLOTS: RecipeSlotDef[] = [
     description: "The appliance, with its power measured in watts (a metering plug)",
     type: "equipment",
     required: true,
-    constraints: { equipmentType: "appliance" },
+    constraints: { equipmentType: MACHINE_TYPES },
   },
   {
     id: "startW",
@@ -166,7 +169,9 @@ export function createRecipe(): RecipeDefinition {
       if (typeof params.zone === "string" && eq.zoneId !== params.zone) {
         throw new Error(`Equipment "${eq.name}" does not belong to the selected zone`);
       }
-      if (eq.type !== "appliance") throw new Error(`"${eq.name}" is not an appliance`);
+      if (!MACHINE_TYPES.includes(eq.type)) {
+        throw new Error(`"${eq.name}" is not a washing machine or an appliance`);
+      }
       if (!powerBinding(eq.dataBindings)) {
         throw new Error(`"${eq.name}" has no power measured in watts`);
       }

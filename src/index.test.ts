@@ -99,13 +99,18 @@ const params = { zone: ZONE, equipment: EQ };
 describe("validate", () => {
   const recipe = createRecipe();
 
-  it("accepts an appliance with a measured power", () => {
-    const h = harness({ dataBindings: [power(6)] });
+  it.each(["appliance", "washing_machine"])("accepts a %s with a measured power", (type) => {
+    const h = harness({ type, dataBindings: [power(6)] });
     expect(() => recipe.validate(params, h.ctx)).not.toThrow();
   });
 
+  it("offers both types in the form", () => {
+    const slot = recipe.slots.find((s) => s.id === "equipment");
+    expect(slot?.constraints?.equipmentType).toEqual(["washing_machine", "appliance"]);
+  });
+
   it.each([
-    ["not an appliance", { type: "switch", dataBindings: [power(6)] }, /not an appliance/],
+    ["another type", { type: "switch", dataBindings: [power(6)] }, /not a washing machine/],
     ["no numeric power", { dataBindings: [{ ...power(true), type: "boolean" }] }, /no power/],
     ["another zone", { zoneId: "garage", dataBindings: [power(6)] }, /zone/],
   ])("refuses %s", (_label, eq, message) => {
