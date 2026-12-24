@@ -55,13 +55,13 @@ Decisions taken with the maintainer (2026-11-21):
 
 ### FR1 — Slots
 
-| Id          | Type        | Required | Default | Meaning                                                  |
-| ----------- | ----------- | -------- | ------- | -------------------------------------------------------- |
-| `zone`      | `zone`      | yes      |         | Zone of the machine                                      |
-| `equipment` | `equipment` | yes      |         | The machine, constrained to `appliance`                  |
-| `startW`    | `number`    | no       | 15      | Running above this (W)                                   |
-| `endW`      | `number`    | no       | 10      | Finished once below this for `endDelay` (W)              |
-| `endDelay`  | `duration`  | no       | `5m`    | How long the power must stay below `endW` to end a cycle |
+| Id          | Type        | Required | Default | Meaning                                                      |
+| ----------- | ----------- | -------- | ------- | ------------------------------------------------------------ |
+| `zone`      | `zone`      | yes      |         | Zone of the machine                                          |
+| `equipment` | `equipment` | yes      |         | The machine, constrained to `washing_machine` or `appliance` |
+| `startW`    | `number`    | no       | 15      | Running above this (W)                                       |
+| `endW`      | `number`    | no       | 10      | Finished once below this for `endDelay` (W)                  |
+| `endDelay`  | `duration`  | no       | `5m`    | How long the power must stay below `endW` to end a cycle     |
 
 Validation (an instance is refused with the message): the equipment exists, is in the zone, is an
 `appliance` and has a `power` binding of type `number`; `1 < endW ≤ startW ≤ 5000`;
@@ -172,3 +172,7 @@ its value (core spec 214 FR4.3). Idempotent.
 - `docs/specs-index.md`: row for this spec.
 - Core repo: `plugins/registry.json` entry at release (sha256, owner), through the core's
   `chore(registry)` PR; `docs/technical/recipe-development.md` "Existing Recipes" row.
+
+## Amendment, 2026-12-24
+
+The machine can also be of type `washing_machine`, added to the core by its spec 246. `appliance` stays accepted, so existing instances are unchanged.
